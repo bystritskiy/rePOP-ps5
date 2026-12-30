@@ -324,6 +324,11 @@ int main(int argc,char **argv)
     char refused[3][160];unsigned refused_count=0;size_t xbe_size=0;
     void *xbe=find_game(&xbe_size,refused,&refused_count);
     if(!xbe)return missing_game(refused,refused_count);
+#if RESOT_RUNTIME_RETAIL
+    /* With 32 submissions ahead, the 0201 statue ledge lost geometry and froze
+     * ("[PB] walk left physical memory"); one run with 1 was clean (observed). */
+    defaults("RESOT_KICK_AHEAD","1");
+#endif
     defaults("RECOMP_PB_EXEC","1");defaults("RECOMP_FB_WINDOW","1");defaults("RECOMP_VBLANK","1");
     defaults("RECOMP_HW","1");defaults("RECOMP_AC97_READY","1");defaults("RECOMP_APU_DSP_ACK","gp+0x810");
     defaults("RECOMP_HEAP_RECLAIM","1");defaults("RESOT_RENDERER","vulkan");defaults("RECOMP_HW_ASPECT","16:9");
